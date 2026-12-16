@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+import { DESCRIPCION, SITE_NAME, TITULO } from '../config/site';
+
+const canonica = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{TITULO}</title>
+    <meta name="description" content={DESCRIPCION} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#edf3f3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={TITULO} />
+    <meta property="og:description" content={DESCRIPCION} />
+    <meta property="og:url" content={canonica} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

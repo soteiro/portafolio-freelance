@@ -1,0 +1,126 @@
+---
+import Hilo from './Hilo.astro';
+import { ENREDO_ANCHO, ENREDO_ANGOSTO } from '../data/enredo';
+import { SITE_NAME } from '../config/site';
+---
+
+<div class="portada">
+  <svg class="lienzo solo-ancho" viewBox="0 0 1440 820" preserveAspectRatio="none" aria-hidden="true">
+    <Hilo d={ENREDO_ANCHO} />
+  </svg>
+
+  <div class="orilla">
+    <header>
+      <span class="marca">{SITE_NAME}</span>
+      <nav aria-label="Secciones">
+        <a href="#que-hago">Qué hago</a>
+        <a href="#muestra">Una muestra</a>
+        <a href="#como">Cómo trabajamos</a>
+      </nav>
+    </header>
+
+    <div class="mensaje">
+      <h1>Desenredemos lo que te complica el día.</h1>
+      <p class="bajada">
+        Hago sistemas a medida y páginas web para negocios de Valdivia. Nos juntamos, me muestras
+        dónde está el enredo y de la parte técnica me encargo yo.
+      </p>
+      <a class="boton" href="#contacto">Cuéntame tu enredo</a>
+      <p class="distancia">Si estás en otra ciudad, conversamos a distancia.</p>
+    </div>
+  </div>
+
+  <svg class="enredo solo-angosto" viewBox="0 0 390 300" preserveAspectRatio="none" aria-hidden="true">
+    <Hilo d={ENREDO_ANGOSTO} ancho={5} />
+  </svg>
+</div>
+
+<style>
+  .portada {
+    position: relative;
+    min-height: 820px;
+    padding: 34px var(--margen) 72px;
+  }
+
+  .orilla {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 92px;
+    width: 57%;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 30px;
+  }
+
+  .marca {
+    margin-right: 10px;
+    font-family: var(--letra-titulo);
+    font-size: 1.6875rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    font-size: 1.1875rem;
+    font-weight: 500;
+  }
+
+  nav a {
+    padding: 10px 0;
+    color: var(--tinta);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--cobre);
+  }
+
+  .mensaje {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  h1 {
+    font-size: clamp(2.625rem, 5.5vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .bajada {
+    max-width: 570px;
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .distancia {
+    font-size: 1.1875rem;
+    color: var(--tinta-suave);
+  }
+
+  .enredo {
+    width: 112.4%;
+    height: 270px;
+    margin: 28px -6.2% 0;
+  }
+
+  @media (max-width: 820px) {
+    .portada {
+      min-height: 0;
+      padding-bottom: 0;
+    }
+
+    .orilla {
+      width: 100%;
+    }
+  }
+</style>

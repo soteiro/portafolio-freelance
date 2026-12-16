@@ -1,0 +1,119 @@
+---
+import Dispositivos from './Dispositivos.astro';
+import Hilo from './Hilo.astro';
+import Rio from './Rio.astro';
+import { DEMO_CASSANDRA } from '../config/site';
+---
+
+<!-- El hilo se abre y nace el río -->
+<svg class="nace solo-ancho" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <Rio
+    d="M60.4 16C59.4 34 54 46 40 58C22 73 5 80 0 101L100 101C97 84 88 72 76 60C66 50 61.4 36 60.4 16Z"
+    corrientes={['M58 46C54 62 34 72 24 100', 'M84 77C90 82 94 90 95 100']}
+  />
+  <Hilo d="M60.4 0L60.4 17" />
+  <Hilo d="M60.4 17C60.4 62 80 62 80 100" enRio />
+</svg>
+<svg class="nace solo-angosto" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <Rio d="M0 50C20 14 45 84 70 44C85 22 95 24 100 34L100 100L0 100Z" orilla={22} />
+</svg>
+
+<section id="muestra">
+  <svg class="lienzo solo-ancho" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <Hilo d="M80 0C80 18 97 18 97 46C97 84 66 78 66 100" enRio />
+  </svg>
+  <div class="contenido">
+    <div class="texto">
+      <h2>Primero desenredé lo mío</h2>
+      <p>
+        Tenía proyectos, tareas y fechas repartidos por todas partes. Hice Cassandra, un sistema
+        propio que los junta y me avisa cuando dos cosas chocan.
+      </p>
+      <p>
+        El tuyo no tiene que parecerse a este. Tendría tus palabras, tus pasos y solo lo que tú uses.
+      </p>
+      <a href={DEMO_CASSANDRA}>Abrir la demo y probarla</a>
+    </div>
+    <figure>
+      <Dispositivos />
+      <figcaption>
+        Se usa igual en el computador y en el teléfono. La demo tiene datos ficticios y lo que
+        cambies queda solo en tu navegador.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .nace {
+    width: 100%;
+    height: 380px;
+  }
+
+  section {
+    position: relative;
+    margin: -1px 0;
+    padding: 48px var(--margen) 64px;
+    background: var(--rio);
+    color: var(--claro);
+  }
+
+  .contenido {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px 64px;
+  }
+
+  .texto {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  /* Deja libre la derecha, por donde baja el hilo cuando las columnas se apilan. */
+  .texto p {
+    max-width: 36rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--durazno);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  a:hover {
+    color: #fff;
+  }
+
+  figure {
+    flex: 3.2 1 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: min(100%, 300px);
+  }
+
+  /* El fondo corta el hilo, que pasa por detrás del texto. */
+  figcaption {
+    align-self: flex-start;
+    padding: 2px 0;
+    background: var(--rio);
+    font-size: 1.125rem;
+    color: var(--claro-suave);
+  }
+
+  @media (max-width: 820px) {
+    .nace {
+      height: 110px;
+    }
+  }
+</style>

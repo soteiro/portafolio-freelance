@@ -1,0 +1,13 @@
+---
+/** Un tramo del hilo. Va dentro de un <svg>. */
+interface Props {
+  d: string;
+  /** true cuando el hilo va dentro del río. */
+  enRio?: boolean;
+  ancho?: number;
+}
+
+const { d, enRio = false, ancho = 6 } = Astro.props;
+---
+
+<path class="trazo" d={d} stroke={enRio ? 'var(--hilo-rio)' : 'var(--hilo)'} stroke-width={ancho}></path>

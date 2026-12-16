@@ -1,0 +1,117 @@
+---
+/** Cassandra en un computador y un teléfono dibujados con CSS. Todo se mide
+    en cqw, así que el conjunto escala con el ancho que tenga disponible. */
+import { Image } from 'astro:assets';
+import computador from '../assets/cassandra-computador.png';
+import telefono from '../assets/cassandra-telefono.png';
+---
+
+<div class="marco">
+  <div class="escena">
+    <div class="tapa">
+      <Image
+        src={computador}
+        alt="Cassandra en el computador: calendario de diciembre con las actividades de cada día y, al lado, el detalle de la jornada"
+        widths={[640, 960, 1280, 1920]}
+        sizes="(max-width: 540px) 84vw, (max-width: 1150px) 70vw, 46vw"
+        quality={85}
+      />
+    </div>
+    <div class="base"></div>
+    <div class="telefono">
+      <Image
+        src={telefono}
+        alt="Cassandra en el teléfono: la lista de tareas en curso y el resumen de la semana"
+        widths={[240, 390, 560, 780]}
+        sizes="(max-width: 540px) 45vw, (max-width: 1150px) 19vw, 13vw"
+        quality={85}
+      />
+    </div>
+  </div>
+</div>
+
+<style>
+  .marco {
+    container: dispositivos / inline-size;
+    width: 100%;
+  }
+
+  .escena {
+    position: relative;
+    height: 56cqw;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .tapa {
+    position: absolute;
+    top: 0;
+    left: 3cqw;
+    width: 78cqw;
+    padding: 1.4cqw;
+    border-radius: 2cqw 2cqw 0 0;
+    background: var(--orilla);
+  }
+
+  .tapa img {
+    aspect-ratio: 1280 / 800;
+    border-radius: 0.8cqw;
+  }
+
+  .base {
+    position: absolute;
+    top: 49.7cqw;
+    left: 0;
+    width: 84cqw;
+    height: 2.6cqw;
+    border-radius: 0.4cqw 0.4cqw 2.2cqw 2.2cqw;
+    background: #8fb5af;
+  }
+
+  .telefono {
+    position: absolute;
+    top: 12cqw;
+    right: 0;
+    width: 21cqw;
+    padding: 0.8cqw;
+    border-radius: 3cqw;
+    background: var(--niebla);
+    box-shadow: 0 0 0 0.7cqw var(--rio);
+  }
+
+  .telefono img {
+    aspect-ratio: 390 / 844;
+    border-radius: 2.3cqw;
+  }
+
+  @container dispositivos (max-width: 480px) {
+    .escena {
+      height: 150cqw;
+    }
+
+    .tapa {
+      width: 94cqw;
+    }
+
+    .base {
+      top: 59.8cqw;
+      width: 100cqw;
+    }
+
+    .telefono {
+      top: 43cqw;
+      width: 50cqw;
+      padding: 1.6cqw;
+      border-radius: 7cqw;
+    }
+
+    .telefono img {
+      border-radius: 5.4cqw;
+    }
+  }
+</style>

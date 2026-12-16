@@ -1,0 +1,203 @@
+---
+import Hilo from './Hilo.astro';
+import Rio from './Rio.astro';
+
+interface Paso {
+  titulo: string;
+  texto: string;
+  rio: string;
+  hilo: string;
+  /** Centro del número sobre el río, en % del ancho. */
+  parada: number;
+  textoALaDerecha?: boolean;
+}
+
+const pasos: Paso[] = [
+  {
+    titulo: 'Conversamos',
+    texto:
+      'Nos juntamos en Valdivia o hacemos una llamada. Me muestras cómo trabajas hoy, con el cuaderno y la planilla incluidos. No necesitas saber de computación.',
+    rio: 'M47 0C47 22 60 18 60 50C60 80 56 84 56 100L46 100C46 82 50 76 50 50C50 28 37 32 37 0Z',
+    hilo: 'M44 0C44 25 55 21 55 50C55 80 53 84 53 100',
+    parada: 55,
+  },
+  {
+    titulo: 'Te hago una propuesta cerrada',
+    texto:
+      'Te escribo qué voy a hacer, qué queda fuera, cuánto cuesta y cuándo estará. Lo lees con calma y decides si seguimos.',
+    rio: 'M56 0C56 34 40 28 40 50C40 70 50 68 50 100L40 100C40 74 30 78 30 50C30 16 46 22 46 0Z',
+    hilo: 'M53 0C53 31 35 25 35 50C35 72 47 70 47 100',
+    parada: 35,
+    textoALaDerecha: true,
+  },
+  {
+    titulo: 'Te lo entrego y te acompaño',
+    texto:
+      'Lo dejamos andando y te enseño a usarlo, a ti y a tu equipo. Si al usarlo aparecen dudas, me preguntas a mí.',
+    rio: 'M50 0C50 22 66 16 66 50C66 80 62 84 62 100L52 100C52 82 56 76 56 50C56 28 40 34 40 0Z',
+    hilo: 'M47 0C47 25 61 19 61 50C61 80 59 84 59 100',
+    parada: 61,
+  },
+];
+---
+
+<!-- El río se angosta -->
+<svg class="union solo-ancho" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <Rio
+    d="M0 0L100 0C97 22 84 30 68 40C54 50 47 70 47 100L37 100C37 74 32 56 20 44C10 34 3 22 0 0Z"
+    corrientes={['M24 16C36 36 40 64 40 100']}
+  />
+  <Hilo d="M66 0C66 26 44 46 44 100" enRio />
+</svg>
+<svg class="union solo-angosto" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <Rio d="M0 0L100 0C92 26 60 34 36 46C16 56 11 76 11 100L1 100C1 60 0 30 0 0Z" orilla={0} />
+  <Hilo d="M40 8C40 36 6 40 6 100" enRio ancho={4} />
+</svg>
+
+<section id="como">
+  <svg class="rio-angosto solo-angosto" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <Rio
+      d="M92 0C92 14 100 35 88 55C80 75 92 88 92 100L8 100C8 86 0 65 10 48C20 30 8 14 8 0Z"
+      orilla={0}
+    />
+    <Hilo d="M50 0C50 20 62 36 48 54C38 72 50 86 50 100" enRio ancho={4} />
+  </svg>
+
+  <div class="tramo tramo-titulo">
+    <svg class="lienzo solo-ancho" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <Rio d="M47 0C47 30 44 30 44 50C44 70 47 70 47 100L37 100C37 70 34 70 34 50C34 30 37 30 37 0Z" />
+      <Hilo d="M44 0C44 30 41 30 41 50C41 70 44 70 44 100" enRio />
+    </svg>
+    <h2 class="texto">Tres paradas y queda andando</h2>
+  </div>
+
+  <ol role="list">
+    {
+      pasos.map(({ titulo, texto, rio, hilo, parada, textoALaDerecha }, i) => (
+        <li class="tramo">
+          <svg class="lienzo solo-ancho" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <Rio d={rio} />
+            <Hilo d={hilo} enRio />
+          </svg>
+          <span class="parada" aria-hidden="true" style={{ '--x': `${parada}%` }}>
+            {i + 1}
+          </span>
+          <div class:list={['texto', { derecha: textoALaDerecha }]}>
+            <h3>{titulo}</h3>
+            <p>{texto}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .union {
+    width: 100%;
+    height: 260px;
+  }
+
+  section {
+    position: relative;
+    margin: -1px 0;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tramo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 340px;
+  }
+
+  /* 1px de traslape para que no se vea la unión entre tramos. */
+  .tramo .lienzo {
+    height: calc(100% + 1px);
+  }
+
+  .texto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 35%;
+    margin-left: var(--margen);
+  }
+
+  .derecha {
+    margin-left: 58%;
+  }
+
+  .tramo-titulo {
+    min-height: 220px;
+  }
+
+  .tramo-titulo .texto {
+    display: block;
+    width: 40%;
+    margin-left: 54%;
+  }
+
+  h3 {
+    font-size: 1.9375rem;
+    line-height: 1.1;
+  }
+
+  .parada {
+    position: absolute;
+    top: 50%;
+    left: var(--x);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    transform: translate(-50%, -50%);
+    border: 5px solid var(--niebla);
+    border-radius: 50%;
+    background: var(--cobre);
+    color: #fff;
+    font-size: 2.125rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .rio-angosto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 12%;
+    height: 100%;
+  }
+
+  @media (max-width: 820px) {
+    .union {
+      height: 130px;
+    }
+
+    .tramo {
+      min-height: 0;
+      padding-block: 32px;
+    }
+
+    .tramo .texto {
+      width: 76%;
+      margin-left: 17%;
+    }
+
+    .parada {
+      top: 64px;
+      left: 6%;
+      width: 44px;
+      height: 44px;
+      border-width: 3px;
+      font-size: 1.375rem;
+    }
+  }
+</style>

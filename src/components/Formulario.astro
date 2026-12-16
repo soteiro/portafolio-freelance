@@ -1,0 +1,331 @@
+---
+import { RUTA_FORMULARIO } from '../config/site';
+
+const temas = [
+  {
+    id: 'orden',
+    texto: 'Ordenar el trabajo de mi equipo',
+    ejemplo: 'Por ejemplo: anoto los pedidos en un cuaderno y en la tarde los paso a una planilla.',
+  },
+  {
+    id: 'pagina',
+    texto: 'Que me encuentren en internet',
+    ejemplo: 'Por ejemplo: me recomiendan mucho, pero quien me busca en internet no encuentra nada.',
+  },
+  {
+    id: 'catalogo',
+    texto: 'Mostrar mis productos',
+    ejemplo: 'Por ejemplo: mando fotos una por una cada vez que alguien me pregunta qué tengo.',
+  },
+  {
+    id: 'repetir',
+    texto: 'Dejar de repetir una tarea',
+    ejemplo: 'Por ejemplo: todos los lunes junto los datos de la semana y armo el mismo resumen.',
+  },
+  {
+    id: 'duda',
+    texto: 'Todavía no lo tengo claro',
+    ejemplo: 'Cuéntame cómo es un día normal en tu negocio y qué parte te cansa más.',
+  },
+];
+---
+
+<form method="post" novalidate data-formulario data-ruta={RUTA_FORMULARIO}>
+  <fieldset>
+    <legend>¿Dónde está el enredo?</legend>
+    <div class="temas">
+      {
+        temas.map(({ id, texto, ejemplo }) => (
+          <label class="opcion">
+            <input type="radio" name="tema" value={id} data-ejemplo={ejemplo} />
+            <span>{texto}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class="campo campo-hoy">
+    <label for="hoy">¿Cómo lo haces hoy?</label>
+    <textarea id="hoy" name="hoy" rows="3" placeholder={temas[0].ejemplo}></textarea>
+  </div>
+
+  <fieldset>
+    <legend>¿Dónde te acomoda conversar?</legend>
+    <div class="lugares">
+      <label class="opcion">
+        <input type="radio" name="lugar" value="valdivia" />
+        <span>En persona, en Valdivia</span>
+      </label>
+      <label class="opcion">
+        <input type="radio" name="lugar" value="distancia" />
+        <span>A distancia</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <div class="datos">
+    <div class="campo">
+      <label for="nombre">Tu nombre</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+    </div>
+    <div class="campo">
+      <label for="correo">Tu correo</label>
+      <input id="correo" name="correo" type="email" autocomplete="email" required />
+    </div>
+  </div>
+
+  <div class="envio">
+    <p class="aviso" role="alert" data-aviso></p>
+    <button class="boton" type="submit">Enviar mi consulta</button>
+  </div>
+</form>
+
+<div class="gracias" data-gracias tabindex="-1" hidden>
+  <h3>Gracias, <span data-nombre></span>.</h3>
+  <p>Leo tu consulta y te escribo a <span data-correo></span> para coordinar la primera charla.</p>
+  <button type="button" data-otra>Escribir otra consulta</button>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-formulario]')!;
+  const gracias = document.querySelector<HTMLElement>('[data-gracias]')!;
+  const aviso = form.querySelector<HTMLElement>('[data-aviso]')!;
+  const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const hoy = form.querySelector<HTMLTextAreaElement>('#hoy')!;
+  const nombre = form.querySelector<HTMLInputElement>('#nombre')!;
+  const correo = form.querySelector<HTMLInputElement>('#correo')!;
+  const ejemploInicial = hoy.placeholder;
+
+  // Cada tema trae su propio ejemplo de respuesta.
+  form.addEventListener('change', (e) => {
+    const ejemplo = (e.target as HTMLElement).dataset.ejemplo;
+    if (ejemplo) hoy.placeholder = ejemplo;
+  });
+
+  form.addEventListener('input', (e) => {
+    aviso.textContent = '';
+    (e.target as HTMLElement).removeAttribute('aria-invalid');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    aviso.textContent = '';
+
+    const faltan = [
+      nombre.value.trim() ? null : nombre,
+      /^\S+@\S+\.\S+$/.test(correo.value.trim()) ? null : correo,
+    ].filter((campo) => campo !== null);
+
+    if (faltan.length > 0) {
+      faltan.forEach((campo) => campo.setAttribute('aria-invalid', 'true'));
+      aviso.textContent = 'Me falta tu nombre y un correo válido para poder responderte.';
+      faltan[0].focus();
+      return;
+    }
+
+    const ruta = form.dataset.ruta;
+    if (!ruta) {
+      aviso.textContent = 'Este formulario todavía no está conectado. Tu consulta no se envió.';
+      return;
+    }
+
+    boton.disabled = true;
+    try {
+      const respuesta = await fetch(ruta, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!respuesta.ok) throw new Error(`Respuesta ${respuesta.status}`);
+
+      gracias.querySelector('[data-nombre]')!.textContent = nombre.value.trim();
+      gracias.querySelector('[data-correo]')!.textContent = correo.value.trim();
+      form.hidden = true;
+      gracias.hidden = false;
+      gracias.focus();
+    } catch {
+      aviso.textContent = 'No se pudo enviar. Lo que escribiste sigue aquí: inténtalo de nuevo.';
+    } finally {
+      boton.disabled = false;
+    }
+  });
+
+  gracias.querySelector('[data-otra]')!.addEventListener('click', () => {
+    form.reset();
+    hoy.placeholder = ejemploInicial;
+    gracias.hidden = true;
+    form.hidden = false;
+    form.querySelector<HTMLInputElement>('input')!.focus();
+  });
+</script>
+
+<style>
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend,
+  .campo-hoy label {
+    padding: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  legend {
+    margin-bottom: 10px;
+  }
+
+  .temas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+    gap: 2px 24px;
+  }
+
+  .lugares {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 32px;
+  }
+
+  .opcion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .opcion input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--cobre);
+  }
+
+  .datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 20px 24px;
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .campo-hoy {
+    gap: 10px;
+  }
+
+  .campo label {
+    font-weight: 700;
+  }
+
+  .campo.campo-hoy label {
+    font-weight: 800;
+  }
+
+  .campo input,
+  .campo textarea {
+    width: 100%;
+    border: 2px solid #5f807c;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--tinta);
+    font: inherit;
+  }
+
+  .campo input {
+    height: 52px;
+    padding: 0 16px;
+  }
+
+  .campo textarea {
+    padding: 14px 16px;
+    line-height: 1.4;
+    resize: vertical;
+  }
+
+  .campo [aria-invalid='true'] {
+    border-color: #9a2f14;
+  }
+
+  ::placeholder {
+    color: #4f6b68;
+    opacity: 1;
+  }
+
+  .envio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .aviso {
+    font-weight: 700;
+    color: #9a2f14;
+  }
+
+  .aviso:empty {
+    display: none;
+  }
+
+  .boton:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .gracias {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px 0;
+    outline: none;
+  }
+
+  .gracias[hidden] {
+    display: none;
+  }
+
+  .gracias h3 {
+    font-size: 2.375rem;
+    line-height: 1.08;
+  }
+
+  .gracias p {
+    max-width: 460px;
+    overflow-wrap: anywhere;
+  }
+
+  .gracias button {
+    min-height: 48px;
+    padding: 8px 24px;
+    border: 2px solid var(--tinta);
+    border-radius: 24px;
+    background: transparent;
+    color: var(--tinta);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+/** Un tramo del río: orilla, agua y, si hay, líneas de corriente. Va dentro de un <svg>. */
+interface Props {
+  d: string;
+  /** Grosor de la orilla en px; 0 la quita. */
+  orilla?: number;
+  corrientes?: string[];
+}
+
+const { d, orilla = 44, corrientes = [] } = Astro.props;
+---
+
+{orilla > 0 && <path class="trazo" d={d} stroke="var(--orilla)" stroke-width={orilla} />}
+<path d={d} fill="var(--rio)"></path>
+{corrientes.map((c) => <path class="trazo corriente" d={c} />)}

@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Portada from '../components/Portada.astro';
+import QueHago from '../components/QueHago.astro';
+import Muestra from '../components/Muestra.astro';
+import Pasos from '../components/Pasos.astro';
+import Contacto from '../components/Contacto.astro';
+---
+
+<Layout>
+  <!-- Un solo hilo recorre la página. Si cambias dónde termina en una sección,
+       cambia también dónde empieza en la siguiente. -->
+  <div class="pagina">
+    <Portada />
+    <main>
+      <QueHago />
+      <Muestra />
+      <Pasos />
+      <Contacto />
+    </main>
+  </div>
+</Layout>
+
+<style>
+  .pagina {
+    background: var(--niebla);
+    overflow-x: clip;
+  }
+</style>

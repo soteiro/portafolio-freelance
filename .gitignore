@@ -1,0 +1,26 @@
+# build y tipos generados
+dist/
+.astro/
+
+# dependencias
+node_modules/
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+
+# variables de entorno
+.env
+.env.*
+!.env.example
+
+# cloudflare / wrangler
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# sistema y editores
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

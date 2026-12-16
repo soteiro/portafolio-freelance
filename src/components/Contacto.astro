@@ -1,0 +1,164 @@
+---
+import Barco from './Barco.astro';
+import Formulario from './Formulario.astro';
+import Hilo from './Hilo.astro';
+import Rio from './Rio.astro';
+import { CORREO, SITE_NAME } from '../config/site';
+---
+
+<!-- El río se abre y el hilo busca el barco -->
+<svg class="union solo-ancho" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <Rio
+    d="M52 0C52 40 40 58 22 70C10 78 3 86 0 100L100 100C97 84 90 76 80 68C66 57 62 36 62 0Z"
+    corrientes={['M60.5 22C62 52 69 70 80 90']}
+  />
+  <Hilo d="M59 0C59 46 44 60 27 72C15 80.5 9.4 88 9.4 100" enRio />
+</svg>
+<svg class="union solo-angosto" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <Rio d="M1 0C1 50 0 70 0 100L100 100C92 74 60 66 36 54C16 44 11 24 11 0Z" orilla={0} />
+  <Hilo d="M6 0C6 60 19.9 60 19.9 100" enRio ancho={4} />
+</svg>
+
+<section id="contacto">
+  <div class="amarre" aria-hidden="true">
+    <Barco />
+  </div>
+
+  <div class="contenido">
+    <div class="texto">
+      <h2>Tira del hilo y partimos</h2>
+      <p>
+        Responde lo que puedas. Con eso llego a la primera charla entendiendo tu negocio, y tú no
+        tienes que explicarlo dos veces.
+      </p>
+      <p>
+        ¿Prefieres escribir directo? Mi correo es {
+          CORREO ? <a href={`mailto:${CORREO}`}>{CORREO}</a> : <strong>[TU CORREO]</strong>
+        }
+      </p>
+    </div>
+    <div class="tarjeta">
+      <Formulario />
+    </div>
+  </div>
+
+  <footer>
+    <span class="marca">{SITE_NAME}</span>
+    <span>Valdivia, Chile</span>
+  </footer>
+</section>
+
+<style>
+  .union {
+    width: 100%;
+    height: 260px;
+  }
+
+  section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+    margin-top: -1px;
+    padding: 40px var(--margen);
+    background: var(--rio);
+    color: var(--claro);
+  }
+
+  /* El barco queda centrado en el 9,4 % del ancho de la página, donde termina el
+     hilo de arriba: 5,5 % de margen + 4,38 % del contenido. */
+  .amarre {
+    position: relative;
+    left: 4.38%;
+    width: 112px;
+    height: 75px;
+    margin: 0 0 -32px -56px;
+  }
+
+  .amarre::before {
+    content: '';
+    position: absolute;
+    top: -42px;
+    left: 53px;
+    width: 6px;
+    height: 50px;
+    background: var(--hilo-rio);
+  }
+
+  .contenido {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 48px 80px;
+  }
+
+  .texto {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  h2 {
+    font-size: clamp(2.375rem, 4.4vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    max-width: 440px;
+  }
+
+  strong,
+  .texto a {
+    font-weight: 700;
+    color: var(--durazno);
+  }
+
+  .texto a:hover {
+    color: #fff;
+  }
+
+  .tarjeta {
+    flex: 1.5 1 480px;
+    min-width: min(100%, 300px);
+    padding: clamp(24px, 3.4vw, 48px);
+    border-radius: 22px;
+    background: #f5f9f9;
+    color: var(--tinta);
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-top: 24px;
+    border-top: 1px solid #3c7a74;
+    font-size: 1.1875rem;
+    color: var(--claro-suave);
+  }
+
+  .marca {
+    font-weight: 700;
+    color: var(--claro);
+  }
+
+  @media (max-width: 820px) {
+    .union {
+      height: 130px;
+    }
+
+    /* En el teléfono el hilo llega al 19,9 % del ancho de la página. */
+    .amarre {
+      left: calc(14.4% / 0.89);
+      margin-bottom: -40px;
+    }
+
+    .amarre::before {
+      left: 54px;
+      width: 4px;
+    }
+  }
+</style>
