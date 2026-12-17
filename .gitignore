@@ -18,6 +18,7 @@ pnpm-debug.log*
 .wrangler/
 .dev.vars
 .dev.vars.*
+!.dev.vars.example
 
 # sistema y editores
 .DS_Store
@@ -27,3 +28,5 @@ pnpm-debug.log*
 
 .agents
 .claude
+# estado local de cf
+.cloudflare/

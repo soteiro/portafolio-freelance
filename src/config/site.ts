@@ -14,8 +14,15 @@ export const DEMO_CASSANDRA = 'https://demo-cassandra.soteiro.dev';
 export const CORREO: string = 'contacto@soteiro.dev';
 
 /**
- * PENDIENTE: ruta que recibe el formulario por POST en JSON (por ejemplo
- * '/api/contacto', que enviaría el correo con Resend). Vacía, el formulario
- * valida pero avisa que no se envió nada: nunca muestra un «Gracias» falso.
+ * Ruta que recibe el formulario (src/pages/api/contacto.ts). Vacía, el
+ * formulario valida pero avisa que no se envió nada: nunca muestra un
+ * «Gracias» falso.
  */
-export const RUTA_FORMULARIO: string = '';
+export const RUTA_FORMULARIO: string = '/api/contacto';
+
+/**
+ * Remitente de los avisos del formulario. Su dominio debe estar verificado en
+ * Resend. Las consultas llegan a CORREO y, al responder, la respuesta va a la
+ * persona que escribió.
+ */
+export const REMITENTE_FORMULARIO = 'Formulario servicio.soteiro.dev <formulario@soteiro.dev>';

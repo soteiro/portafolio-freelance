@@ -25,7 +25,26 @@ Un solo hilo recorre la página: enredo, lista, página, sobre, nudo, río y bar
 
 Bajo 820 px se usan los dibujos `.solo-angosto`; sobre ese ancho, los `.solo-ancho`.
 
+## Formulario de contacto
+
+El formulario envía la consulta a `/api/contacto` (`src/pages/api/contacto.ts`), la única ruta que corre en el Worker de Cloudflare. Esa ruta revisa los datos y manda un aviso a `CORREO` con [Resend](https://resend.com). El aviso trae la consulta en texto plano y, al responderlo, la respuesta va a quien escribió.
+
+Contra el spam: un campo oculto que solo llenan los bots, un tiempo mínimo de llenado, largos máximos y solo peticiones desde el mismo sitio. A un bot se le responde como si se hubiera enviado, sin enviar nada.
+
+Para activarlo:
+
+1. En Resend, verifica el dominio del remitente (`REMITENTE_FORMULARIO` en `src/config/site.ts`, hoy `formulario@soteiro.dev`) agregando los registros DNS que indica.
+2. Crea una clave de API con permiso solo para enviar.
+3. En local, copia `.dev.vars.example` como `.dev.vars` y pon la clave.
+4. En Cloudflare, guárdala como secreto del Worker `servicio-soteiro`: `pnpm exec cf workers secrets update`.
+
+Sin la clave, el sitio compila y el formulario responde «No se pudo enviar».
+
+## Despliegue
+
+`pnpm build` deja el Worker y los archivos estáticos en `.cloudflare/output/`. La configuración del Worker está en `cloudflare.config.ts`, que reemplaza a `wrangler.jsonc` desde `@astrojs/cloudflare` 15. El dominio `servicio.soteiro.dev` se conecta como dominio propio del Worker.
+
 ## Pendiente
 
-- `RUTA_FORMULARIO`: falta la ruta que recibe el POST y envía el correo con Resend. Mientras esté vacía, el formulario avisa que no se envió nada.
-- Adaptador y deploy.
+- Verificar el dominio en Resend, crear la clave y guardarla como secreto (ver arriba).
+- Desplegar y conectar `servicio.soteiro.dev`.

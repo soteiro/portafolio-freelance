@@ -1,33 +1,8 @@
 ---
 import { RUTA_FORMULARIO } from '../config/site';
+import { LUGARES, MAXIMO, TEMAS } from '../data/temas';
 
-const temas = [
-  {
-    id: 'orden',
-    texto: 'Ordenar el trabajo de mi equipo',
-    ejemplo: 'Por ejemplo: anoto los pedidos en un cuaderno y en la tarde los paso a una planilla.',
-  },
-  {
-    id: 'pagina',
-    texto: 'Que me encuentren en internet',
-    ejemplo: 'Por ejemplo: me recomiendan mucho, pero quien me busca en internet no encuentra nada.',
-  },
-  {
-    id: 'catalogo',
-    texto: 'Mostrar mis productos',
-    ejemplo: 'Por ejemplo: mando fotos una por una cada vez que alguien me pregunta qué tengo.',
-  },
-  {
-    id: 'repetir',
-    texto: 'Dejar de repetir una tarea',
-    ejemplo: 'Por ejemplo: todos los lunes junto los datos de la semana y armo el mismo resumen.',
-  },
-  {
-    id: 'duda',
-    texto: 'Todavía no lo tengo claro',
-    ejemplo: 'Cuéntame cómo es un día normal en tu negocio y qué parte te cansa más.',
-  },
-];
+const temas = TEMAS;
 ---
 
 <form method="post" novalidate data-formulario data-ruta={RUTA_FORMULARIO}>
@@ -47,33 +22,55 @@ const temas = [
 
   <div class="campo campo-hoy">
     <label for="hoy">¿Cómo lo haces hoy?</label>
-    <textarea id="hoy" name="hoy" rows="3" placeholder={temas[0].ejemplo}></textarea>
+    <textarea id="hoy" name="hoy" rows="3" maxlength={MAXIMO.hoy} placeholder={temas[0].ejemplo}
+    ></textarea>
   </div>
 
   <fieldset>
     <legend>¿Dónde te acomoda conversar?</legend>
     <div class="lugares">
-      <label class="opcion">
-        <input type="radio" name="lugar" value="valdivia" />
-        <span>En persona, en Valdivia</span>
-      </label>
-      <label class="opcion">
-        <input type="radio" name="lugar" value="distancia" />
-        <span>A distancia</span>
-      </label>
+      {
+        Object.entries(LUGARES).map(([valor, texto]) => (
+          <label class="opcion">
+            <input type="radio" name="lugar" value={valor} />
+            <span>{texto}</span>
+          </label>
+        ))
+      }
     </div>
   </fieldset>
 
   <div class="datos">
     <div class="campo">
       <label for="nombre">Tu nombre</label>
-      <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+      <input
+        id="nombre"
+        name="nombre"
+        type="text"
+        autocomplete="name"
+        maxlength={MAXIMO.nombre}
+        required
+      />
     </div>
     <div class="campo">
       <label for="correo">Tu correo</label>
-      <input id="correo" name="correo" type="email" autocomplete="email" required />
+      <input
+        id="correo"
+        name="correo"
+        type="email"
+        autocomplete="email"
+        maxlength={MAXIMO.correo}
+        required
+      />
     </div>
   </div>
+
+  <!-- Trampa para bots: una persona no ve este campo y lo deja vacío. -->
+  <div class="trampa" aria-hidden="true">
+    <label for="web">No llenar</label>
+    <input id="web" name="web" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="inicio" />
 
   <div class="envio">
     <p class="aviso" role="alert" data-aviso></p>
@@ -96,6 +93,8 @@ const temas = [
   const nombre = form.querySelector<HTMLInputElement>('#nombre')!;
   const correo = form.querySelector<HTMLInputElement>('#correo')!;
   const ejemploInicial = hoy.placeholder;
+  const inicio = form.querySelector<HTMLInputElement>('input[name="inicio"]')!;
+  inicio.value = String(Date.now());
 
   // Cada tema trae su propio ejemplo de respuesta.
   form.addEventListener('change', (e) => {
@@ -154,6 +153,7 @@ const temas = [
   gracias.querySelector('[data-otra]')!.addEventListener('click', () => {
     form.reset();
     hoy.placeholder = ejemploInicial;
+    inicio.value = String(Date.now());
     gracias.hidden = true;
     form.hidden = false;
     form.querySelector<HTMLInputElement>('input')!.focus();
@@ -169,6 +169,15 @@ const temas = [
 
   [hidden] {
     display: none;
+  }
+
+  .trampa {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   fieldset {
