@@ -5,7 +5,7 @@ import cloudflare from '@astrojs/cloudflare';
 // https://astro.build/config
 export default defineConfig({
   // Debe coincidir con SITE_URL en src/config/site.ts.
-  site: 'https://servicio.soteiro.dev',
+  site: 'https://diegosoto.cl',
 
   // La página se genera al compilar. Solo /api/contacto corre en el Worker
   // (lleva `prerender = false`).

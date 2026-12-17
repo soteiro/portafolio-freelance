@@ -1,7 +1,8 @@
 /** Debe coincidir con `site` en astro.config.mjs. */
-export const SITE_URL = 'https://servicio.soteiro.dev';
+export const SITE_URL = 'https://diegosoto.cl';
 export const SITE_NAME = 'Diego Soto';
-export const TITULO = 'Diego Soto: sistemas a medida y páginas web en Valdivia';
+/** Lo que se busca va primero; el nombre al final. */
+export const TITULO = 'Sistemas a medida y páginas web en Valdivia | Diego Soto';
 export const DESCRIPCION =
   'Hago sistemas a medida y páginas web para negocios de Valdivia. Me muestras dónde está el enredo y de la parte técnica me encargo yo.';
 
@@ -25,4 +26,4 @@ export const RUTA_FORMULARIO: string = '/api/contacto';
  * Resend. Las consultas llegan a CORREO y, al responder, la respuesta va a la
  * persona que escribió.
  */
-export const REMITENTE_FORMULARIO = 'Formulario servicio.soteiro.dev <formulario@soteiro.dev>';
+export const REMITENTE_FORMULARIO = 'Formulario web <formulario@soteiro.dev>';

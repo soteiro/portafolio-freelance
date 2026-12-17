@@ -57,7 +57,7 @@ export function armarAviso(c: Consulta) {
     c.hoy || '(lo dejó en blanco)',
     '',
     '—',
-    'Enviado desde el formulario de servicio.soteiro.dev. Responde este correo para escribirle.',
+    'Enviado desde el formulario de diegosoto.cl. Responde este correo para escribirle.',
   ].join('\n');
   return { asunto, cuerpo };
 }

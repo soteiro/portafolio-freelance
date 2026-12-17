@@ -1,0 +1,65 @@
+---
+/** Datos estructurados (schema.org) que describen lo que ya se ve en la página. */
+import {
+  CORREO,
+  DESCRIPCION,
+  PORTAFOLIO_TECNICO,
+  SITE_NAME,
+  SITE_URL,
+} from '../config/site';
+import { SERVICIOS } from '../data/resumen';
+
+const persona = `${SITE_URL}/#persona`;
+
+const datos = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${SITE_URL}/#servicio`,
+      name: `${SITE_NAME}: sistemas a medida y páginas web`,
+      url: `${SITE_URL}/`,
+      description: DESCRIPCION,
+      image: `${SITE_URL}/og.png`,
+      ...(CORREO && { email: CORREO }),
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Valdivia',
+        addressRegion: 'Los Ríos',
+        addressCountry: 'CL',
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Valdivia' },
+        { '@type': 'Country', name: 'Chile' },
+      ],
+      availableLanguage: 'es',
+      founder: { '@id': persona },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Servicios',
+        itemListElement: SERVICIOS.map(({ nombre, descripcion }) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: nombre, description: descripcion },
+        })),
+      },
+    },
+    {
+      '@type': 'Person',
+      '@id': persona,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      sameAs: [PORTAFOLIO_TECNICO],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#sitio`,
+      url: `${SITE_URL}/`,
+      name: SITE_NAME,
+      inLanguage: 'es-CL',
+      publisher: { '@id': persona },
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(datos)} />

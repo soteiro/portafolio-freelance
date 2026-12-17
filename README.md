@@ -1,4 +1,4 @@
-# servicio.soteiro.dev
+# diegosoto.cl
 
 Landing de una página para ofrecer sistemas a medida y páginas web a negocios de Valdivia. Hecha con Astro, sin framework de CSS.
 
@@ -42,9 +42,24 @@ Sin la clave, el sitio compila y el formulario responde «No se pudo enviar».
 
 ## Despliegue
 
-`pnpm build` deja el Worker y los archivos estáticos en `.cloudflare/output/`. La configuración del Worker está en `cloudflare.config.ts`, que reemplaza a `wrangler.jsonc` desde `@astrojs/cloudflare` 15. El dominio `servicio.soteiro.dev` se conecta como dominio propio del Worker.
+`pnpm build` deja el Worker y los archivos estáticos en `.cloudflare/output/`. La configuración del Worker está en `cloudflare.config.ts`, que reemplaza a `wrangler.jsonc` desde `@astrojs/cloudflare` 15. Los dominios del Worker se declaran en `cloudflare.config.ts` (`domains`) y se aplican al desplegar: `pnpm exec cf deploy`.
+
+`www.diegosoto.cl` y el dominio anterior, `servicio.soteiro.dev`, redirigen con un 301 a `diegosoto.cl` mediante reglas de redirección de Cloudflare (Rules → Redirect Rules en cada zona). Esas reglas viven en el panel, no en este repositorio.
+
+## Buscadores y modelos de lenguaje
+
+| Qué | Archivo |
+| --- | --- |
+| Título, descripción e imagen para compartir | `src/config/site.ts`, `src/layouts/Layout.astro`, `public/og.png` |
+| Datos estructurados (schema.org) | `src/components/DatosEstructurados.astro` |
+| `/robots.txt`, `/sitemap.xml`, `/llms.txt` | `src/pages/` |
+| Resumen de servicios y pasos para los dos anteriores | `src/data/resumen.ts` |
+| Encabezados de seguridad | `public/_headers` |
+
+Los textos que ve la gente están en los componentes; `src/data/resumen.ts` repite lo esencial para buscadores y asistentes. Si cambias qué ofreces o cómo trabajas, actualiza ambos.
+
+Cloudflare puede bloquear bots de IA y anteponer su propio `robots.txt` desde el panel, por encima de lo que diga `src/pages/robots.txt.ts`.
 
 ## Pendiente
 
 - Verificar el dominio en Resend, crear la clave y guardarla como secreto (ver arriba).
-- Desplegar y conectar `servicio.soteiro.dev`.

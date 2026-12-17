@@ -1,8 +1,11 @@
 ---
 import '../styles/global.css';
+import DatosEstructurados from '../components/DatosEstructurados.astro';
 import { DESCRIPCION, SITE_NAME, TITULO } from '../config/site';
 
 const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL('/og.png', Astro.site);
+const altImagen = 'Diego Soto: sistemas a medida y páginas web en Valdivia. Un hilo enredado que se ordena.';
 ---
 
 <!doctype html>
@@ -21,6 +24,13 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={TITULO} />
     <meta property="og:description" content={DESCRIPCION} />
     <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={altImagen} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <DatosEstructurados />
   </head>
   <body>
     <slot />
