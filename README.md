@@ -27,6 +27,5 @@ Bajo 820 px se usan los dibujos `.solo-angosto`; sobre ese ancho, los `.solo-anc
 
 ## Pendiente
 
-- `CORREO` en `src/config/site.ts`.
 - `RUTA_FORMULARIO`: falta la ruta que recibe el POST y envía el correo con Resend. Mientras esté vacía, el formulario avisa que no se envió nada.
 - Adaptador y deploy.

@@ -1,0 +1,123 @@
+---
+import { SITE_NAME } from '../config/site';
+---
+
+<!-- Fija arriba. En la portada es transparente, como en el diseño; al bajar toma
+     fondo para leerse también sobre el río. -->
+<header class="cabecera" data-cabecera>
+  <a class="marca" href="#">{SITE_NAME}</a>
+  <nav aria-label="Secciones">
+    <a href="#que-hago">Qué hago</a>
+    <a href="#muestra">Una muestra</a>
+    <a href="#como">Cómo trabajo</a>
+  </nav>
+  <a class="escribeme" href="#contacto">Escríbeme</a>
+</header>
+
+<script>
+  const cabecera = document.querySelector<HTMLElement>('[data-cabecera]')!;
+  const actualizar = () => cabecera.classList.toggle('fija', window.scrollY > 8);
+  actualizar();
+  window.addEventListener('scroll', actualizar, { passive: true });
+</script>
+
+<style>
+  .cabecera {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 4px 30px;
+    padding: 34px var(--margen) 12px;
+    transition:
+      padding 0.2s,
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  .fija {
+    padding-block: 10px;
+    background: var(--niebla);
+    box-shadow: 0 1px 0 rgb(18 49 47 / 0.14);
+  }
+
+  .marca {
+    margin-right: 10px;
+    font-family: var(--letra-titulo);
+    font-size: 1.6875rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--tinta);
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    font-size: 1.1875rem;
+    font-weight: 500;
+  }
+
+  nav a {
+    padding: 10px 0;
+    color: var(--tinta);
+    text-decoration: none;
+  }
+
+  :is(.marca, nav a):hover {
+    color: var(--cobre);
+  }
+
+  .escribeme {
+    display: none;
+  }
+
+  /* En el teléfono no caben el nombre y los tres enlaces: queda el nombre y un
+     botón al formulario. */
+  @media (max-width: 600px) {
+    .cabecera {
+      justify-content: space-between;
+      padding-top: 22px;
+    }
+
+    .fija {
+      padding-top: 10px;
+    }
+
+    .marca {
+      font-size: 1.5rem;
+    }
+
+    nav {
+      display: none;
+    }
+
+    .escribeme {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 20px;
+      border-radius: 22px;
+      background: var(--cobre);
+      color: #fff;
+      font-size: 1.125rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .escribeme:hover {
+      background: var(--cobre-oscuro);
+      color: #fff;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cabecera {
+      transition: none;
+    }
+  }
+</style>

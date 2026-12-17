@@ -1,14 +1,17 @@
 /** Debe coincidir con `site` en astro.config.mjs. */
 export const SITE_URL = 'https://servicio.soteiro.dev';
-export const SITE_NAME = 'Soteiro';
-export const TITULO = 'Soteiro: sistemas a medida y páginas web en Valdivia';
+export const SITE_NAME = 'Diego Soto';
+export const TITULO = 'Diego Soto: sistemas a medida y páginas web en Valdivia';
 export const DESCRIPCION =
   'Hago sistemas a medida y páginas web para negocios de Valdivia. Me muestras dónde está el enredo y de la parte técnica me encargo yo.';
 
+/** Portafolio técnico, pensado para reclutadores y empresas. */
+export const PORTAFOLIO_TECNICO = 'https://soteiro.dev';
+
 export const DEMO_CASSANDRA = 'https://demo-cassandra.soteiro.dev';
 
-/** PENDIENTE: correo de contacto. Vacío, la página muestra «[TU CORREO]». */
-export const CORREO: string = '';
+/** Correo de contacto. Vacío, la página muestra «[TU CORREO]». */
+export const CORREO: string = 'contacto@soteiro.dev';
 
 /**
  * PENDIENTE: ruta que recibe el formulario por POST en JSON (por ejemplo

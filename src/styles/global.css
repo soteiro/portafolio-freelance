@@ -32,6 +32,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Que la cabecera fija no tape el inicio de la sección al usar el menú. */
+  scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }

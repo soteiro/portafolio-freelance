@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Cabecera from '../components/Cabecera.astro';
 import Portada from '../components/Portada.astro';
 import QueHago from '../components/QueHago.astro';
 import Muestra from '../components/Muestra.astro';
@@ -11,6 +12,7 @@ import Contacto from '../components/Contacto.astro';
   <!-- Un solo hilo recorre la página. Si cambias dónde termina en una sección,
        cambia también dónde empieza en la siguiente. -->
   <div class="pagina">
+    <Cabecera />
     <Portada />
     <main>
       <QueHago />

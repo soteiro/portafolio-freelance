@@ -1,7 +1,6 @@
 ---
 import Hilo from './Hilo.astro';
 import { ENREDO_ANCHO, ENREDO_ANGOSTO } from '../data/enredo';
-import { SITE_NAME } from '../config/site';
 ---
 
 <div class="portada">
@@ -10,15 +9,6 @@ import { SITE_NAME } from '../config/site';
   </svg>
 
   <div class="orilla">
-    <header>
-      <span class="marca">{SITE_NAME}</span>
-      <nav aria-label="Secciones">
-        <a href="#que-hago">Qué hago</a>
-        <a href="#muestra">Una muestra</a>
-        <a href="#como">Cómo trabajamos</a>
-      </nav>
-    </header>
-
     <div class="mensaje">
       <h1>Desenredemos lo que te complica el día.</h1>
       <p class="bajada">
@@ -39,48 +29,13 @@ import { SITE_NAME } from '../config/site';
   .portada {
     position: relative;
     min-height: 820px;
-    padding: 34px var(--margen) 72px;
+    /* 34px sobre la cabecera, 48px de cabecera y 92px hasta el título, como en el diseño. */
+    padding: 174px var(--margen) 72px;
   }
 
   .orilla {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 92px;
     width: 57%;
-  }
-
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 30px;
-  }
-
-  .marca {
-    margin-right: 10px;
-    font-family: var(--letra-titulo);
-    font-size: 1.6875rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 24px;
-    font-size: 1.1875rem;
-    font-weight: 500;
-  }
-
-  nav a {
-    padding: 10px 0;
-    color: var(--tinta);
-    text-decoration: none;
-  }
-
-  nav a:hover {
-    color: var(--cobre);
   }
 
   .mensaje {
@@ -117,6 +72,12 @@ import { SITE_NAME } from '../config/site';
     .portada {
       min-height: 0;
       padding-bottom: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .portada {
+      padding-top: 128px;
     }
 
     .orilla {
