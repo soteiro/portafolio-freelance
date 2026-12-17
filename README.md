@@ -33,7 +33,7 @@ Contra el spam: un campo oculto que solo llenan los bots, un tiempo mínimo de l
 
 Para activarlo:
 
-1. En Resend, verifica el dominio del remitente (`REMITENTE_FORMULARIO` en `src/config/site.ts`, hoy `formulario@soteiro.dev`) agregando los registros DNS que indica.
+1. En Resend, verifica el dominio del remitente (`REMITENTE_FORMULARIO` en `src/config/site.ts`, hoy `formulario@diegosoto.cl`) agregando los registros DNS que indica.
 2. Crea una clave de API con permiso solo para enviar.
 3. En local, copia `.dev.vars.example` como `.dev.vars` y pon la clave.
 4. En Cloudflare, guárdala como secreto del Worker `servicio-soteiro`: `pnpm exec cf workers secrets update`.
